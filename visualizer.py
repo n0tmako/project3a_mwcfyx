@@ -1,13 +1,19 @@
 import requests
+import matplotlib
+matplotlib.use('Agg')  # This tells Matplotlib to run without a GUI
 import matplotlib.pyplot as plt
 import pandas as pd
 from datetime import datetime
 import numpy as np
 import time
+import io
+import base64
+
+import matplotlib.pyplot as plt
 
 def createGraph(StartTime, EndTime, DesiredGraph, Company, TimeSeries):
     # Map time series to Alpha Vantage API functions
-    API_KEY = "H0XQD306IFOZECWX"
+    API_KEY = "Y5CIKFHA8A3A3JKP"
     function_map = {
         '1': 'TIME_SERIES_INTRADAY',
         '2': 'TIME_SERIES_DAILY',
@@ -163,6 +169,14 @@ def createGraph(StartTime, EndTime, DesiredGraph, Company, TimeSeries):
     plt.tight_layout()
     
     # Show the plot
-    plt.show()
+    buf = io.BytesIO()
+    plt.savefig(buf, format='png', bbox_inches='tight')
+    buf.seek(0)
+    
+    # Encode the image to base64 string
+    plot_url = base64.b64encode(buf.getvalue()).decode('utf8')
+    plt.close() # Free up memory
+    
+    return f"data:image/png;base64,{plot_url}"
     
     return fig

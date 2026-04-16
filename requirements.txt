@@ -2,3 +2,6 @@ requests
 pandas
 plotly
 python-dotenv
+flask
+matplotlib
+requests
