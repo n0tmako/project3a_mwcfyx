@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Data Visualizer</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; line-height: 1.6; }
+        .container { max-width: 800px; margin: auto; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; }
+        select, input { width: 100%; padding: 8px; margin-top: 5px; }
+        button { background: #007bff; color: white; padding: 10px 15px; border: none; cursor: pointer; }
+        .chart-container { margin-top: 30px; text-align: center; }
+        img { max-width: 100%; height: auto; border: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Stock Data Visualizer</h1>
+        <form method="POST">
+            <div class="form-group">
+                <label for="symbol">Stock Symbol:</label>
+                <select name="symbol" id="symbol" required>
+                    {% for s in symbols %}
+                        <option value="{{ s }}">{{ s }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Chart Type:</label>
+                <select name="chart_type" required>
+                    <option value="bar">Bar Chart</option>
+                    <option value="line">Line Chart</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Time Series:</label>
+                <select name="time_series" required>
+                    <option value="1">Intraday</option>
+                    <option value="2">Daily</option>
+                    <option value="3">Weekly</option>
+                    <option value="4">Monthly</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Start Date:</label>
+                <input type="date" name="start_date" required>
+            </div>
+
+            <div class="form-group">
+                <label>End Date:</label>
+                <input type="date" name="end_date" required>
+            </div>
+
+            <button type="submit">Generate Chart</button>
+        </form>
+
+        {% if chart_url %}
+        <div class="chart-container">
+            <hr>
+            <h2>Visualization Results</h2>
+            <img src="{{ chart_url }}" alt="Stock Chart">
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
